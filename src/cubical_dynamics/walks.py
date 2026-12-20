@@ -1,7 +1,9 @@
 """Cayley graph walks and the exact single-sticker projection from Notebook 07."""
 
 from itertools import product
+
 import numpy as np
+
 from .cube import ALL_MOVES, IDENTITY
 
 QTM = tuple(f + s for f in "RLUDFB" for s in ("", "'"))

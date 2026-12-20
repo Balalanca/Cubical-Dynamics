@@ -1,6 +1,7 @@
 """Ordered slots and reachability for labelled states (Notebooks 03–04)."""
 
 import numpy as np
+
 from .cube import S0, centres, require_permutation
 
 CORNER_NAMES = ("UFR", "UFL", "UBL", "UBR", "DFR", "DFL", "DBL", "DBR")

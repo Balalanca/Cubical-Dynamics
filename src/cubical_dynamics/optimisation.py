@@ -1,7 +1,9 @@
 """Exact search tools. See Notebook 08 for proof of completeness and heuristic comparisons."""
 
 import numpy as np
-from .cube import IDENTITY, ALL_MOVES, sequence_to_permutation as perm
+
+from .cube import ALL_MOVES, IDENTITY
+from .cube import sequence_to_permutation as perm
 from .orders import permutation_order as order
 from .walks import HTM, QTM
 

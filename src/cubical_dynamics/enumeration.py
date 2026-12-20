@@ -1,8 +1,8 @@
 """Count each legal transformation once, using integer arithmetic throughout."""
 
 from collections import Counter
-from math import factorial, prod, lcm, gcd
 from fractions import Fraction
+from math import factorial, gcd, lcm, prod
 
 GROUP_SIZE = factorial(8) * factorial(12) * 3**7 * 2**10
 

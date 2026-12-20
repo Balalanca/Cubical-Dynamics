@@ -1,9 +1,11 @@
 """Uniform words and words excluding consecutive turns of the same face."""
 
+from collections import Counter
 from fractions import Fraction
 from itertools import product
-from collections import Counter
+
 import numpy as np
+
 from .cube import ALL_MOVES
 from .orders import permutation_order
 

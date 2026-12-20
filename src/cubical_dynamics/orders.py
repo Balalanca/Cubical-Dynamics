@@ -1,7 +1,9 @@
 """Cycle decomposition and first positive return (Notebook 03)."""
 
-import numpy as np
 from math import gcd
+
+import numpy as np
+
 from .cube import require_permutation, sequence_to_permutation
 
 

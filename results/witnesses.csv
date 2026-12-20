@@ -1,0 +1,74 @@
+order,htm_length,htm_word,qtm_length,qtm_word
+1,0,,0,
+2,1,R2,2,R R
+3,4,R2 U2 R2 U2,6,R U R' L' U L
+4,1,R,1,R
+5,4,R U R U',4,R U R U'
+6,2,R2 U2,4,R U R' U'
+7,4,R U R' B,4,R U R' B
+8,3,R U2 L,4,R U U L
+9,3,R U B2,4,R U U B
+10,4,R U R' F,4,R U R' F
+11,10,R F D B L R' D' R' U' L',10,R F D B L R' D' R' U' L'
+12,3,R U2 F2,4,R U D L'
+14,6,R U R L' F' L',6,R U R L' F' L'
+15,4,R U2 R U2,6,R U R R U R
+16,5,R U R' F B,5,R U R' F B
+18,5,R U R U F2,5,R U R' U' F'
+20,4,R U R' D2,5,R U R' D D
+21,4,R U2 L U2,6,R U R R D R
+22,5,R U D' F L2,6,R U R L' F' D'
+24,3,R U2 L',4,R U U L'
+28,4,R U R' D,4,R U R' D
+30,2,R U2,3,R U R
+33,4,R U D' B',4,R U D' B'
+35,4,R U2 L' U2,6,R U R R D' R
+36,3,R U F2,4,R U U F
+40,4,R U L U2,5,R U R R D
+42,4,R U' R2 U2,6,R U R L F' L
+44,4,R U D' F',4,R U D' F'
+45,4,R U R D,4,R U R D
+48,4,R U F U2,5,R U R R F
+55,6,R U L F' U' B',6,R U L F' U' B'
+56,4,R U F' L2,5,R U R L F
+60,3,R U F',3,R U F'
+63,2,R U',2,R U'
+66,5,R U R D' F2,6,R U R L' U' D
+70,5,R U F2 L F2,6,R U R L F' B'
+72,4,R U R F',4,R U R F'
+77,4,R U L F',4,R U L F'
+80,3,R U F,3,R U F
+84,3,R U B,3,R U B
+90,3,R U L,3,R U L
+99,4,R U2 F D2,6,R U R D R B'
+105,2,R U,2,R U
+110,7,R U L' D R F D2,8,R U R L U F R B'
+112,6,R U L' B U' L',6,R U L' B U' L'
+120,4,R U R D2,4,R U L' B
+126,4,R U R F2,4,R U L' F
+132,4,R U L B',4,R U L B'
+140,4,R U' R F',4,R U' R F'
+144,4,R U F' B2,5,R U R U B
+154,6,R U R L' D F,6,R U R L' D F
+165,5,R U F L' F2,6,R U R R D' B
+168,3,R U L2,4,R U R L
+180,3,R U L',3,R U L'
+198,4,R U L2 F2,6,R U R R B D
+210,4,R U' R F2,4,R U' L D'
+231,4,R U L' F',4,R U L' F'
+240,4,R U' F D2,5,R U L' U F
+252,4,R U L B,4,R U L B
+280,5,R U R D B',5,R U R D B'
+315,4,R U L D,4,R U L D
+330,5,R U F L' D2,6,R U R D' L' F'
+336,5,R U R F B2,6,R U R L L F
+360,3,R U B',3,R U B'
+420,4,R U L D',4,R U L D'
+462,5,R U L' F D2,6,R U R L' D' F
+495,5,R U L' U2 F',6,R U R L U' D'
+504,4,R U' B D2,5,R U L' B R
+630,5,R U R F D2,6,R U R R L' D
+720,5,R U R F L2,6,R U R L L B
+840,4,R U B' F2,5,R U R D' B'
+990,6,R U R L' D' B,6,R U R L' D' B
+1260,5,R U' R B' L2,6,R U L' B R L'
