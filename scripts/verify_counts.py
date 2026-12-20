@@ -1,4 +1,5 @@
 """Reproduce the exact group-element counts via fixed powers (Notebook 05)."""
+
 import csv
 from collections import Counter
 from math import factorial, prod
@@ -23,7 +24,7 @@ def fixed_powers(n, modulus, t):
         divisor = prod(j**k * factorial(k) for j, k in Counter(parts).items())
         free = sum(t % (modulus * j) == 0 for j in parts)
         choices = modulus ** (n - len(parts) + max(0, free - 1))
-        totals[(-1)**(n - len(parts))] += factorial(n) // divisor * choices
+        totals[(-1) ** (n - len(parts))] += factorial(n) // divisor * choices
     return totals
 
 
@@ -46,8 +47,9 @@ if __name__ == "__main__":
     assert sum(counts.values()) == factorial(8) * factorial(12) * 3**7 * 2**10
     assert max(counts, key=counts.get) == 60 and counts[60] == 4199961633799421952
     assert counts[1260] == 51490480088678400
-    with Path(__file__).with_name("order_counts.csv").open("w", newline="") as out:
-        writer = csv.writer(out)
-        writer.writerow(["order", "group_elements"])
-        writer.writerows(counts.items())
-    print(len(counts), "orders covering", sum(counts.values()), "elements")
+    path = Path(__file__).resolve().parents[1] / "data" / "order_counts.csv"
+    with path.open(newline="") as src:
+        actual = [(int(a), int(b)) for a, b in list(csv.reader(src))[1:]]
+    if actual != sorted(counts.items()):
+        raise ValueError("Stored counts disagree with fixed powers")
+    print("Fixed powers independently verified all", len(counts), "orders")
