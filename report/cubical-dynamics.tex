@@ -1,0 +1,195 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,graphicx,booktabs,hyperref,fancyhdr,microtype}
+\definecolor{ink}{HTML}{162E47}
+\definecolor{sea}{HTML}{007469}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Cubical Dynamics},pdfauthor={Balalanca}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}CUBICAL DYNAMICS}
+\fancyhead[R]{\small\sffamily\color{ink}Balalanca\quad / \quad Independent technical report}
+\fancyfoot[R]{\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\heading}[1]{\section[#1]{\sffamily\color{ink}#1}}
+\newcounter{chart}
+\newcommand{\chart}[2]{\par\medskip\includegraphics[width=\linewidth]{../figures/#1.pdf}\par
+\stepcounter{chart}{\small\color{ink}\textbf{Figure \thechart.} #2\par}\medskip}
+\begin{document}
+{\sffamily\color{sea}\small Computational Group Theory, Stochastic Dynamics and Combinatorial Optimisation\par}
+\vspace{7mm}
+{\sffamily\bfseries\color{ink}\fontsize{28}{32}\selectfont Cubical Dynamics:\par}
+{\sffamily\color{ink}\fontsize{18}{22}\selectfont\raggedright A Computational Investigation of Element Orders,\\Stochastic Convergence and Combinatorial\\Optimisation in the Rubik's Cube Group\par}
+\medskip
+\href{https://github.com/Balalanca}{Balalanca}\quad $\cdot$ \quad Independent investigation
+\subsection*{Abstract}
+A repeated word, a random walk and a shortest-word search ask three different questions of the same finite group. We count the elements of each order twice, first by tracking orientation around cycles and then by counting solutions to power equations. The resulting 73-point probability law supplies a reference for 580,000 random words and a separate experiment with 40,000 trajectories. Excluding consecutive turns of the same face produces an exact drop in expected order from four to five moves. Quarter-turn walks retain a detectable parity signal even at arbitrarily late times. Exhaustive search finds that the largest order requires only five face turns, whereas order eleven requires ten.
+\heading{Motivation}
+Fix a sequence of legal moves and repeat it without interruption. When will the starting arrangement return? For example, $RU$ moves the right face and then the upper face clockwise as seen from outside. The pieces regain their positions after 35 repetitions. Restoring their orientations takes 105, or 210 individual turns.
+
+Throughout, the cube is the standard fixed-centre $3\times3\times3$ puzzle. Centre orientations are ignored. Only outer face turns are generators. A prime reverses a quarter-turn and a suffix 2 denotes a half-turn.
+\heading{Mathematical foundations}
+\begin{definition}
+For a word $w$, let $P(w)\in G$ send each sticker to its destination. Write $D(w)=\ord P(w)=\min\{k>0:P(w)^k=e\}$. The empty word has order one.
+\end{definition}
+\begin{prop}
+Every legal start has the same fundamental period $D(w)$.
+\end{prop}
+\begin{proof}
+A start is a bijection $x$ from solved sticker labels to current positions. Repetition gives $P(w)^kx$. Right cancellation gives $P(w)^kx=x$ exactly when $P(w)^k=e$. Two powers must agree by finiteness, and cancelling the smaller gives a positive return. Division with remainder by the first return shows that every return is a multiple of it.
+\end{proof}
+\newpage
+\heading{Computational representation}
+An array $p$ stores the destination $p[i]$ of source $i$. Thus $P(uv)=P(v)\circ P(u)$, evaluated as \texttt{q[p]} for maps $p,q$ in reading order. An array listing the sticker occupying each slot is the inverse map. The six fixed centres stay in the 54-entry representation to simplify indexing.
+
+\begin{theorem}
+The order of a permutation is the least common multiple of its cycle lengths. In piece coordinates, a cycle of length $j$ with net orientation increment $r$ modulo $m$ contributes $jm/\gcd(m,r)$, where $m=3$ for corners and $m=2$ for edges.
+\end{theorem}
+\begin{proof}
+Each sticker must traverse a whole number of laps. In piece coordinates a lap returns each piece to its slot and adds the same sum $r$ around the cycle. The least positive number of laps killing this increment is $m/\gcd(m,r)$. All cycles must return simultaneously, proving both statements.
+\end{proof}
+For $RU$ the nontrivial sticker lengths are $3,7,7,15$. Tracing from each unvisited index once uses $O(s)$ work and space for $s$ stickers, apart from integer arithmetic. Building the map costs $O(s|w|)$. Direct replay costs a further $O(sD(w))$. On a prepared $RU$ map the archived median time ratio of replay to cycle tracing was 9.53. Including preparation for a 402-token example reduced the ratio to 1.03. These are measurements from Notebook 03, specific to its environment.
+\heading{Algebraic structure}
+\begin{prop}
+With intact pieces, a configuration is legal precisely when the corner and edge permutations have equal sign, the sum of twists vanishes modulo three and the sum of flips vanishes modulo two.
+\end{prop}
+\begin{proof}
+Each generator preserves the orientation sums and changes both signs together. Notebook 04 checks the converse constructively. It verifies separate three-cycle operations on corner and edge positions and reaches every ordered triple by moves. Conjugating the operations therefore supplies every three-cycle on each family at the position level. Pairing transpositions expresses any even permutation as a product of three-cycles. One quarter-turn first reduces the odd--odd case to this case.
+
+The verified pure orientation operations twist two corners oppositely or flip two edges. Conjugation places the corrections on arbitrary pairs. Fix each piece against one buffer in its family. The remaining buffer orientation is forced by the sum. This last step also removes any orientations introduced while placing pieces.
+\end{proof}
+Half the permutation pairs have matching sign. Seven twists and eleven flips are free. Hence
+\[
+ N=|G|=\tfrac12\,8!\,12!\,3^7\,2^{11}=43\,252\,003\,274\,489\,856\,000.
+\]
+\newpage
+\heading{Exact combinatorial enumeration}
+For a partition of $n$ pieces with $a_j$ cycles of size $j$ and $k=\sum_j a_j$, there are $n!/\prod_j j^{a_j}a_j!$ labelled permutations. The denominator removes cyclic starting choices and reorderings of equal cycles. Sign is $(-1)^{n-k}$.
+
+\textbf{Algorithm 1.} For each of 22 corner and 77 edge partitions initialise a table with one entry $(0,1)$ of weight one. For each part $j$ and each $r=0,\ldots,m-1$, transfer the weight at $(u,d)$ into
+\[
+ \big((u+r)\bmod m,\ \lcm(d,jm/\gcd(m,r))\big)
+\]
+multiplied by $m^{j-1}$, since the last orientation is forced by $r$. Retain zero residue, multiply by the labelled count and aggregate by sign. Pair only equal signs, multiplying weights and taking the LCM of the two periods. For at most $S$ live keys this costs $O(kmS)$ updates per partition and $O(S)$ working entries, followed by a Cartesian product of the two compact histograms within each sign.
+
+\textbf{Algorithm 2.} Count $F(t)=|\{g:g^t=e\}|$ independently. Every part must divide $t$. A cycle sum is free exactly when $mj\mid t$, since $m$ is prime. With $f$ free sums there are $m^{n-k+\max(0,f-1)}$ orientations after the global constraint. Combine signs as before and recover $c_t=F(t)-\sum_{d\mid t,\,d<t}c_d$. At 1,260 the counts already exhaust $N$, certifying completeness. Both algorithms agree entry by entry.
+
+\chart{01-orders}{Uniform configurations. Logarithmic axes retain the identity at probability $1/N$. The ten leading masses on the right use a linear scale.}
+The maximum is 1,260. A common return time must be divisible by every supported order, so the exponent is their LCM, $2^4\,3^2\,5\,7\,11=55\,440$. No element has that order.
+\newpage
+\heading{Statistical methodology and random words}
+Write $q_d=c_d/N$. Evaluating $\mu=\sum d q_d$ and $\sigma^2=\sum(d-\mu)^2q_d$ in rational arithmetic gives the following population statistics. Decimal entries are rounded.
+\begin{center}
+\begin{tabular}{lr@{\qquad}lr}
+\toprule
+Mean &120.752481534 & Median &70\\
+Variance &21,606.42655 & Mode &60\\
+Standard deviation &146.99125 & $q_{60}$ &9.71044\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+Exactly $51\,490\,480\,088\,678\,400$ elements have order 1,260, giving $q_{1260}=1/840$. A uniform word of fixed length weights endpoints by the number of paths reaching them.
+
+In the half-turn metric (HTM) each of 18 turns costs one. Model A draws independently with replacement. Model B chooses the first move uniformly and then excludes the previous face, leaving 15 options. Thus $18\cdot15^{n-1}$ words are equiprobable for $n>0$ in B.
+\begin{prop}
+Expected order can decrease with word length under Model B.
+\end{prop}
+\begin{proof}
+Enumerating the admissible words with symmetry multiplicities in Notebook 06 gives means $109061/1125$ at four moves and $4700408/50625$ at five. The change is $-207337/50625$. The exported integer histograms allow direct summation.
+\end{proof}
+\chart{02-moments}{Independent HTM words. Error bars show pointwise normal approximations of $\pm1.96$ estimated standard errors. Diamonds mark exact Model B means. Dotted lines use $q$.}
+There were 14 lengths per model and five additional batches at each of lengths 6, 8 and 12 per model. The resulting 58 batches of 10,000 words give 580,000 trials. Seed replays contribute no extra trials. Only the original grid is plotted. At 15 moves, A and B give means 113.60 and 118.05. Neither finite sample establishes monotonicity.
+\newpage
+\heading{Markov chains and stochastic dynamics}
+The Cayley graph has directed edges $x\to sx$ for generators $s$. In the quarter-turn metric (QTM) only the 12 signed quarter-turns appear. Model A is a walk on $G$. Model B retains the last face on $G\times\{1,\ldots,6\}$ after its first move. There are ten QTM choices in B. For each incoming turn, the predecessor configuration is unique and five predecessor faces are possible in B. The transition matrices are doubly stochastic, giving uniform stationary laws on their respective persistent spaces.
+\begin{theorem}
+From solved, both HTM walks converge to uniform configurations. Both QTM walks approach uniform configurations within the parity class fixed by time.
+\end{theorem}
+\begin{proof}
+The generators connect $G$. In B insert a loop $W=UDU'D'$ on an unused axis to separate forbidden equal faces. A final opposite-face loop can end on any requested face, with a separator if needed. Hence the persistent chain is irreducible. The cyclically admissible loops $W$ and $(RU)^{105}$ give lengths 4 and 210. In QTM every step reverses corner sign, so the period is exactly two. HTM also admits $RWRWR^2W$ with each $W$ denoting the four-step loop, giving length 15 and period one. The finite irreducible aperiodic convergence theorem applies directly in HTM and to the two-step kernel on each QTM class. The uniform stationary law restricted to each class normalises to the asserted limit.
+\end{proof}
+\chart{04-parity}{Left, the eight largest absolute differences in conditional mass. Right, means over 10,000 paths at each checkpoint. Short lines give the corresponding exact limits.}
+The parity means are 152.3237 (even) and 89.1813 (odd). With $\TV(p,q)=\frac12\sum_d|p_d-q_d|$, the limiting order laws are 0.490911 apart. Their equal mixture is $q$, so each is half this distance from $q$. The full QTM state remains at least $1/2$ from uniform by parity alone.
+\newpage
+\subsection{How far is the entire chain from uniform?}
+Define $t_{\rm mix}(1/4)$ as the first time the worst starting state has TV distance at most $1/4$ from stationarity. A law supported on at most $b$ of $M$ states has distance at least $1-b/M$ from uniform, by testing its support. In HTM A take $b=18^n$, $M=N$. In persistent HTM B take $b=15^n$, $M=6N$. These give lower bounds of 16 and 17 moves respectively. For a fresh start in B the cube marginal instead has at most $18\cdot15^{n-1}$ endpoints after $n>0$ moves. Figure 3 uses this last bound for B.
+
+Every deterministic observation contracts TV by the triangle inequality applied on each fibre. Thus a large projected distance witnesses a discrepancy, while a small one cannot certify mixing. In particular, tracking one corner sticker gives a closed chain on 24 positions in A and 144 position--face pairs in B. Its marginal can be propagated directly.
+\chart{03-distances}{Left, empirical TV of order histograms to $q$ with a central 95\% reference range from 5,000 multinomial draws of size 10,000. Right, exact sticker propagation and support lower bounds for the configuration marginal from solved. Connecting lines guide the eye.}
+At step ten the HTM A sticker distance is about 0.01365. Yet $1-18^{10}/N>0.99999$. Even exact agreement on a small observable would leave many degrees of freedom untested.
+
+\subsection{A separate path experiment}
+For each metric and model, 10,000 independent paths were followed at nine checkpoints. The 360,000 measurements come from 40,000 paths. Estimates at different times share paths. At 100 moves the HTM order distances are 0.02481 (A) and 0.02856 (B). For QTM A the distance is 0.24545 to $q$ and 0.02963 to its even limit. Reference ranges quantify finite histogram noise under a specified law. Falling inside a range does not prove equality.
+\newpage
+\heading{Combinatorial optimisation}
+For each supported $d$ minimise $|w|$ subject to $D(w)=d$. This is a distance from the identity to a set of vertices. Denote the two minima by $h_d$ and $q_d^{\ast}$. Expanding half-turns gives $h_d\le q_d^{\ast}\le2h_d$.
+
+Breadth-first search records shortest paths through depth four, storing a visited set proportional to the number of reached states. Beam and random search provide upper bounds. The lower bounds come from exhaustive layers. A word confined to one axis has order dividing four since opposite faces commute. For the other targets cyclically shifting the word puts two adjacent faces first and preserves order by conjugacy. A change of frame names these faces $R,U$. Reflection fixes their normals and reverses the sense of turns, allowing an initial $R$ or $R^2$ in HTM and $R$ in QTM. Inverse neighbours cancel. Same-face HTM pairs reduce, but identical QTM turns must be retained.
+
+Depth-first enumeration takes exponential time with a stack linear in depth for fixed-size maps. The compiled loops agree with the reference generator on short layers. At HTM depth seven (3,796,632 candidates) and QTM depth eight (3,124,000), only 11 remains.
+\subsection{A certificate for order eleven}
+Eleven is prime. All eight corners must return individually and no twist survives. Write $w=uv^{-1}$. The maps for $u,v$ must agree on every corner sticker. Hash one side by this restriction, retaining all collisions. For each match check $P(w)^{11}=e$ and $P(w)\ne e$. With $A,B$ half-word counts and $C$ matching pairs, expected work is $O(A+B+C)$ for fixed-size maps, apart from word handling. The index stores $A$ entries.
+
+The HTM layers eight and nine exhausted 33,028 and 204,544 matches respectively without success. One ten-turn QTM word then certifies both minima. Replay to first return checks all 146 upper bounds separately.
+\begin{center}
+\begin{tabular}{rrrl}
+\toprule
+Order & HTM & QTM & A shortest witness\\
+\midrule
+1,260 &5&6& $R\,U'\,R\,B'\,L^2$ (HTM)\\
+1,260 &5&6& $R\,U\,L'\,B\,R\,L'$ (QTM)\\
+11 &10&10& $R\,F\,D\,B\,L\,R'\,D'\,R'\,U'\,L'$ (both)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both maximum-order examples have nontrivial sticker lengths $2,2,4,9,14,15$. Their LCM is 1,260. The catalogue contains one minimiser per metric and order. The quantifier is existential, with no assertion of uniqueness.
+\newpage
+\subsection{Cost of changing the generators}
+\chart{06-gaps}{First appearances by layer and the cost difference for each target. Each metric counts the identity at depth zero.}
+For 37 orders the metric makes no difference. For 28 the QTM cost increases by one and for eight it increases by two. This maximum over a completely enumerated finite set is stronger here than the general factor-of-two inequality.
+\heading{Comparison with earlier work}
+Bandelow [1] describes cycle orders and gives the support size and maximum. The modern OEIS lists [2] agree with the 73 pairs. Table 4 in the archive of \emph{Cubic Circular} [3], credited there to Jesper C. Gerved and Torben Maack Bisgaard, differs at 13 orders. Its order-60 share is about 10.64\%, against 9.71\% here. Signed differences cancel, so both totals agree. The comparison cannot identify the cause.
+
+Boland [4] posed the inverse problem. His order-1,260 example achieves both minima after expanding the half-turn for QTM. His order-11 example costs ten HTM and twelve QTM moves. Notebook 09 verifies the words. Qu, Rokicki and Yang [5] give a stronger full-state lower bound of 26 for independent HTM at threshold $1/4$. The last-face restriction changes the transition rule.
+\heading{Limitations and further questions}
+The search proves lengths within two specified alphabets. Counting all minimisers would require tracking multiplicities across symmetries. The experiments leave open how sharply one can bound the time needed for the order observable to approach its limiting law under the restricted model.
+\heading{Conclusions}
+For a fixed word the return time is entirely algebraic. For a random word it depends on how paths are weighted, even after projection to just 73 values. The shortest-word table gives a third ordering of the same targets. The longest period and the hardest period to realise are different.
+\newpage
+\section*{\sffamily\color{ink}References}
+\small
+[1] Christoph Bandelow. \href{https://maths-people.anu.edu.au/~burkej/cube/bandelow.pdf\#page=60}{\emph{Inside Rubik's Cube and Beyond}}. See the discussion of orders, scan page 60.
+
+[2] OEIS Foundation. \href{https://oeis.org/A338883}{A338883} and \href{https://oeis.org/A339122/b339122.txt}{A339122, frequency table}. Paired by increasing element order.
+
+[3] \href{https://www.jaapsch.net/puzzles/cubic3.htm}{\emph{Cubic Circular}, issues 3--4 (1982), Table 4}. Archived by Jaap Scherphuis.
+
+[4] Michiel Boland. \href{https://www.math.rwth-aachen.de/~Martin.Schoenert/Cube-Lovers/Michiel_Boland__Order_problems.html}{Order problems}. Cube Lovers archive, 1995.
+
+[5] Qu, Rokicki and Yang. \href{https://arxiv.org/abs/2410.20630}{\emph{Rubik's Cube Scrambling Requires at Least 26 Random Moves}}. arXiv:2410.20630 (2024).
+\normalsize
+\appendix
+\heading{Reproducibility}
+The \href{https://github.com/Balalanca/cubical-dynamics}{Cubical Dynamics repository} contains the notebooks, Python package and tables. Run from the project root using an activated Python environment. The first block checks the archived results and regenerates the exact distribution.
+\begin{verbatim}
+python -m pip install -r requirements.txt
+python -m pytest -q
+python scripts/verify_counts.py
+python scripts/reproduce.py exact
+\end{verbatim}
+The following commands rerun the random experiments and optimisation before redrawing figures. Search includes compilation time. The full notebook runner also repeats these computations, including the independent synthesis.
+\begin{verbatim}
+python scripts/reproduce.py experiment
+python scripts/reproduce.py search
+python scripts/figures.py
+tectonic report/cubical-dynamics.tex
+\end{verbatim}
+Notebook 06 indexes PCG64 streams by seed 63001, model, length and replicate. Notebook 07 uses seed 78001 with metric and model flags. The noise simulations have distinct streams. Record library versions when comparing machines. The data dictionary specifies seeds, rounding and row meanings.
+
+\textbf{Evidence map.} Notebooks 01--04 supply definitions, algorithms and reachability checks. Notebook 05 gives the exact law. Notebooks 06--07 separate exhaustive word sums, finite-chain deductions and simulations. Notebook 08 gives layer counts and replay checks. Notebook 09 reconstructs the principal results and historical comparison. No priority claim is made.
+\end{document}

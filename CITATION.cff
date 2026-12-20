@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this repository and identify the revision used."
+title: "Cubical Dynamics: Computational Group Theory, Stochastic Dynamics and Combinatorial Optimisation"
+type: software
+authors:
+  - name: Balalanca
+    website: https://github.com/Balalanca
+repository-code: https://github.com/Balalanca/cubical-dynamics
+keywords:
+  - computational group theory
+  - random walks
+  - combinatorial optimisation
