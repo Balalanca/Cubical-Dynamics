@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cubical-dynamics"
-version = "1.0.0.dev0"
+version = "1.0.0"
 description = "Computational group theory, stochastic dynamics and combinatorial optimisation on the fixed-centre cube"
 requires-python = ">=3.11"
 dependencies = ["numpy>=1.26,<3"]

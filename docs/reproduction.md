@@ -13,12 +13,12 @@ For a **quick demonstration**, run 02 and the cycle examples of 03. For **standa
 Use a fresh virtual environment in the repository root. The tested research environment was Python 3.13 with NumPy 2.4.2, Matplotlib 3.10.8 and Numba 0.65.1. CI exercises the lightweight checks on 3.11 and 3.13. Dependencies are ranges in [pyproject.toml](../pyproject.toml). The requirements file installs the package in editable mode with research extras. Record resolved versions for precise comparisons. Git is required for cloning.
 
 ```sh
-git clone --branch codex/cubical-dynamics https://github.com/Balalanca/cubical-dynamics.git
+git clone --branch v1.0.0 https://github.com/Balalanca/cubical-dynamics.git
 cd cubical-dynamics
 python -m venv .venv
 ```
 
-Activate with `source .venv/bin/activate` in bash or `.\.venv\Scripts\Activate.ps1` in PowerShell. Once the branch has been merged, the default branch can be used instead.
+Activate with `source .venv/bin/activate` in bash or `.\.venv\Scripts\Activate.ps1` in PowerShell. Omit the branch option for the latest development version.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -42,7 +42,7 @@ The example prints 105. Use normal Python with assertions enabled. Run the follo
 
 The runner validates notebook format and executes ordinary Python cells with a noninteractive plotting backend. Warnings about showing a noninteractive canvas are expected. Open a notebook in Colab for interactive display. A successful export never uses saved output as a substitute for computation. The separate benchmark extractor intentionally reads the archived timings.
 
-After a full run, repeat pytest and inspect `git diff -- data results`. Exact tables should match. Investigate any differences in RNG implementation or rounding before accepting changed empirical results. Hardware timings and figure bytes can vary. CI on pushes and pull requests verifies exact regeneration and fast tests. The optional full job uses the manual workflow input `full` once the workflow is on the default branch.
+After a full run, repeat pytest and inspect `git diff -- data results`. Exact tables should match. Investigate any differences in RNG implementation or rounding before accepting changed empirical results. Hardware timings and figure bytes can vary. CI on pushes and pull requests verifies exact regeneration and fast tests. The optional full job uses the manual workflow input `full` in [GitHub Actions](https://github.com/Balalanca/cubical-dynamics/actions/workflows/verify.yml).
 
 ## Report
 

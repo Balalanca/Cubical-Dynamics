@@ -28,14 +28,14 @@ The starting revision was `3b759b8`. Its nine notebooks, saved output, diagrams,
 
 The GitHub README rendered both embedded figures and all nine roadmap rows. Each link opened the expected notebook in Colab. The pinned source files matched the local notebooks. A fresh Google-hosted runtime for every notebook was not tested. Runtime images can change. Recorded benchmark ratios belong to the saved run. The report build may require network access to Tectonic resources and emitted a local Fontconfig configuration warning. The generated pages were inspected. The historical archive links are external and may be intermittent. The September 1995 Boland archive was retrieved directly and both example words were checked computationally.
 
-## Proposed v1.0.0
+## Stable release v1.0.0
 
-Review the [changes](../CHANGELOG.md) and [code-only licence](../LICENSE) on the dedicated branch before merging. After approval, verify the default-branch links and manual workflow, update development version metadata and tag the reviewed commit. No release or merge is part of this review.
+See the [release notes](https://github.com/Balalanca/cubical-dynamics/releases/tag/v1.0.0), [changelog](../CHANGELOG.md) and [code-only licence](../LICENSE).
 
 **Live GitHub description**
 
 Computational group theory, stochastic dynamics and combinatorial optimisation on the 3×3×3 cube group. Exact order laws, random walks and certified shortest words.
 
-**Suggested topics**
+**GitHub topics**
 
 computational-mathematics, group-theory, permutation-groups, combinatorics, markov-chains, random-walks, monte-carlo, combinatorial-optimisation, scientific-computing, rubiks-cube, python.
